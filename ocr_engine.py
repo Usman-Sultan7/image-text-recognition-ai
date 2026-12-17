@@ -1,8 +1,11 @@
+import os
 import cv2
 import pytesseract
 
-# Step 1: Link the Tesseract Executable
-pytesseract.pytesseract.tesseract_cmd = r'C:\Program Files\Tesseract-OCR\tesseract.exe'
+# Step 1: Link the Tesseract Executable (override with the TESSERACT_CMD environment variable)
+pytesseract.pytesseract.tesseract_cmd = os.getenv(
+    "TESSERACT_CMD", r'C:\Program Files\Tesseract-OCR\tesseract.exe'
+)
 
 image_path = 'sample_text.png'
 
